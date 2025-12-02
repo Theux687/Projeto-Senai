@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Monitoramento Energético - EcoTrace</title>
+
+    <!-- Mantém seu estilo geral e adiciona estilos específicos -->
+    <link rel="stylesheet" href="./dashboard.css">
+    <link rel="stylesheet" href="./energia.css">
+
+    <!-- Font Awesome (já usado no dashboard) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js para o gráfico interativo -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar (copiado do seu padrão para manter consistência visual) -->
+        <aside class="sidebar-left">
+      <a href="dashboard.html" class="logo">
+    <img src="logo.png" alt="EcoTrace Logo" class="logo-img">
+</a>
+
+            <div class="user-profile-mini">
+                <h3>Alba Mendeiro</h3>
+                <p>A base norte</p>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section-title">Inicio</div>
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>Home</span>
+                </a>
+
+                <div class="nav-section-title">Menu</div>
+                <a href="./rastreamento_tempo_real.html" class="nav-item">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Manutenção de Resíduos</span>
+                </a>
+                <a href="energia.html" class="nav-item active">
+                    <i class="fas fa-bolt"></i>
+                    <span>Monitoramento Energético</span>
+                </a>
+                <a href="agua.html" class="nav-item">
+                    <i class="fas fa-tint"></i>
+                    <span>Consumo de Água</span>
+                </a>
+                <a href="contratos.html" class="nav-item">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Contratos</span>
+                </a>
+
+                <div class="nav-section-title">Sistema</div>
+                <a href="./quem_somos.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Quem somos</span>
+            </nav>
+        </aside>
+
+        <!-- Conteúdo principal da aba de energia -->
+        <main class="main-content-area">
+            <header class="top-bar">
+                <div>
+                    <h2>Monitoramento Energético</h2>
+                    <div class="breadcrumb">Menu | Monitoramento Energético</div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" title="Notificações">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn-icon" title="Perfil">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Top controls -->
+                <div class="energy-top-row">
+                    <div class="energy-controls">
+                        <label>Período:</label>
+                        <div class="period-buttons">
+                            <button class="btn-small btn-period" data-days="7">7 dias</button>
+                            <button class="btn-small btn-period" data-days="30">30 dias</button>
+                            <button class="btn-small btn-period active" data-days="90">90 dias</button>
+                        </div>
+                    </div>
+
+                    <div class="energy-actions">
+                        <button id="exportCsv" class="btn-small"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+                        <a href="./rastreamento_tempo_real.html" class="btn-small"><i class="fas fa-arrow-left"></i> Voltar</a>
+                    </div>
+                </div>
+
+                <!-- Métricas resumo -->
+                <div class="metrics-grid energy-metrics">
+                    <div class="metric-card">
+                        <h3>Consumo Total</h3>
+                        <div class="metric-value" id="totalConsumption">-- kWh</div>
+                        <div class="metric-change"><i class="fas fa-bolt"></i><span id="totalChange">--</span></div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>Economia Estimada</h3>
+                        <div class="metric-value" id="estimatedSavings">-- kWh</div>
+                        <div class="metric-change"><i class="fas fa-percent"></i><span id="savingsChange">--</span></div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>Pico Máximo</h3>
+                        <div class="metric-value" id="peakValue">-- kW</div>
+                        <div class="metric-change"><i class="fas fa-arrow-up"></i><span id="peakWhen">--</span></div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h3>Custo Estimado</h3>
+                        <div class="metric-value" id="estimatedCost">R$ --</div>
+                        <div class="metric-change"><i class="fas fa-dollar-sign"></i><span id="costChange">--</span></div>
+                    </div>
+                </div>
+
+                <!-- Gráfico -->
+                <section class="energy-chart-section">
+                    <canvas id="energyChart" height="120"></canvas>
+                </section>
+
+                <!-- Lista / Tabela de medições -->
+                <section class="energy-table-section">
+                    <h3 class="section-title"><i class="fas fa-list"></i> Últimas Medições</h3>
+                    <div class="table-wrap">
+                        <table id="measurementsTable">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Consumo (kWh)</th>
+                                    <th>Demanda (kW)</th>
+                                    <th>Observação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- preenchido dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="./energia.js"></script>
+</body>
+</html>

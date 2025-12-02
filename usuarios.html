@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - EcoTrace</title>
+
+    <link rel="stylesheet" href="usuarios.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <h1 class="page-title">Usuários</h1>
+        <p class="page-subtitle">Gerencie os membros e colaboradores do sistema EcoTrace.</p>
+
+        <div class="top-actions">
+            <button class="btn-add" onclick="openNewUserForm()">
+                <i class="fas fa-user-plus"></i> Novo Usuário
+            </button>
+        </div>
+
+        <!-- Cards Resumo -->
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <div class="icon-box"><i class="fas fa-users"></i></div>
+                <h3>Total de Usuários</h3>
+                <span id="totalUsers">8</span>
+            </div>
+
+            <div class="summary-card">
+                <div class="icon-box"><i class="fas fa-user-shield"></i></div>
+                <h3>Administradores</h3>
+                <span id="adminsCount">2</span>
+            </div>
+
+            <div class="summary-card">
+                <div class="icon-box"><i class="fas fa-user"></i></div>
+                <h3>Colaboradores</h3>
+                <span id="workersCount">6</span>
+            </div>
+
+        </div>
+
+        <!-- Tabela de Usuários -->
+        <div class="table-box">
+            <h2 class="table-title">Lista de Usuários</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Foto</th>
+                        <th>Nome</th>
+                        <th>Cargo</th>
+                        <th>E-mail</th>
+                        <th>Nível</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTable">
+                    <!-- Preenchido via JS futuramente -->
+                    <tr>
+                        <td><img src="https://i.pravatar.cc/100?img=12" class="user-img"></td>
+                        <td>Alba Mendeiro</td>
+                        <td>Coordenadora ESG</td>
+                        <td>alba@ecotrace.com</td>
+                        <td><span class="level admin">Admin</span></td>
+                        <td><button class="btn-edit">Gerenciar</button></td>
+                    </tr>
+
+                    <tr>
+                        <td><img src="https://i.pravatar.cc/100?img=5" class="user-img"></td>
+                        <td>Lucas Ferreira</td>
+                        <td>Engenheiro Ambiental</td>
+                        <td>lucas@ecotrace.com</td>
+                        <td><span class="level worker">Padrão</span></td>
+                        <td><button class="btn-edit">Gerenciar</button></td>
+                    </tr>
+
+                    <tr>
+                        <td><img src="https://i.pravatar.cc/100?img=33" class="user-img"></td>
+                        <td>Maria Duarte</td>
+                        <td>Analista de Dados</td>
+                        <td>maria@ecotrace.com</td>
+                        <td><span class="level worker">Padrão</span></td>
+                        <td><button class="btn-edit">Gerenciar</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Modal de Novo Usuário (FUTURO) -->
+        <div id="userModal" class="modal">
+            <div class="modal-content">
+                <h2>Novo Usuário</h2>
+                <p>Essa parte posso criar depois se quiser um sistema completo.</p>
+
+                <button class="btn-close" onclick="closeNewUserForm()">Fechar</button>
+            </div>
+        </div>
+
+    </div>
+
+<script>
+function openNewUserForm() {
+    document.getElementById("userModal").style.display = "flex";
+}
+function closeNewUserForm() {
+    document.getElementById("userModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>

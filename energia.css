@@ -1,0 +1,235 @@
+/* ==============================
+   LAYOUT GERAL
+================================= */
+
+body {
+    font-family: "Inter", sans-serif;
+    margin: 0;
+    background: #f4f7fb;
+    color: #1d2d50;
+}
+
+.container {
+    padding: 20px 30px;
+}
+
+/* ==============================
+   TÍTULO DA PÁGINA
+================================= */
+
+.page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.page-path {
+    font-size: 0.9rem;
+    color: #6c6c6c;
+    margin-bottom: 20px;
+}
+
+/* ==============================
+   SELETOR DE PERÍODO
+================================= */
+
+.period-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.btn-period {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid #c8d2e4;
+    background: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.btn-period.active {
+    background: #2a7be4;
+    color: white;
+    border-color: #2a7be4;
+}
+
+/* ==============================
+   GRID DOS CARDS SUPERIORES
+================================= */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+/* ==============================
+   CARDS MELHORADOS
+================================= */
+
+.metric-card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    min-height: 160px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8e8e8;
+    transition: 0.2s ease-in-out;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* título */
+.metric-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2b3e63;
+    margin-bottom: 6px;
+}
+
+/* valor */
+.metric-card .metric-value {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #2a7be4;
+}
+
+/* mudança (texto inferior) */
+.metric-card .metric-change {
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #6c6c6c;
+}
+
+.metric-card .metric-change i {
+    margin-right: 6px;
+}
+
+/* ícone decorativo */
+.metric-card .metric-icon {
+    position: absolute;
+    right: 22px;
+    top: 18px;
+    font-size: 2.2rem;
+    opacity: 0.15;
+}
+
+/* ==============================
+   GRÁFICO
+================================= */
+
+.chart-wrapper {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8e8e8;
+    margin-bottom: 30px;
+}
+
+/* ==============================
+   TABELA DE MEDIÇÕES
+================================= */
+
+.table-box {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8e8e8;
+}
+
+.table-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-title i {
+    font-size: 1.2rem;
+    color: #2a7be4;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table thead {
+    background: #f0f3f7;
+}
+
+table th {
+    padding: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #2b3e63;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid #e8e8e8;
+    font-size: 0.95rem;
+}
+
+/* Alternância */
+table tr:nth-child(even) {
+    background: #fafcff;
+}
+
+/* ==============================
+   BOTÕES SUPERIORES
+================================= */
+
+.top-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: flex-end;
+}
+
+.btn-action {
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.btn-export {
+    background: #2a7be4;
+    color: white;
+}
+
+.btn-export:hover {
+    background: #1f64ba;
+}
+
+.btn-back {
+    background: #e5e5e5;
+}
+
+.btn-back:hover {
+    background: #d6d6d6;
+}

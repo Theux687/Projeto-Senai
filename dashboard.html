@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrace - Dashboard</title>
+    <link rel="stylesheet" href="./dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+
+        <!-- Sidebar Esquerda -->
+        <aside class="sidebar-left">
+      <a href="dashboard.html" class="logo">
+    <img src="logo.png" alt="EcoTrace Logo" class="logo-img">
+</a>
+
+
+            
+            <div class="user-profile-mini">
+                <h3>Alba Mendeiro</h3>
+                <p>A base norte</p>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-section-title">Inicio</div>
+
+                <a href="./dashboard.html" class="nav-item active">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>Home</span>
+                </a>
+                
+                <div class="nav-section-title">Menu</div>
+
+                <a href="./rastreamento_tempo_real.html" class="nav-item">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Rastreamento de Resíduos</span>
+                </a>
+
+                <a href="energia.html" class="nav-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>Monitoramento Energético</span>
+                </a>
+
+                <a href="agua.html" class="nav-item">
+                    <i class="fas fa-tint"></i>
+                    <span>Consumo de Água</span>
+                </a>
+
+                <a href="contratos.html" class="nav-item">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Contratos</span>
+                </a>
+                
+                <div class="nav-section-title">EcoTrace</div>
+
+                <a href="./quem_somos.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Quem somos</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Conteúdo Principal -->
+        <main class="main-content-area">
+
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <div class="breadcrumb">Vida Geral | Alba Mendeiro</div>
+                </div>
+
+                <!-- 🔥 ALTERAÇÃO FEITA AQUI 🔥 -->
+                <div class="header-actions">
+
+                    <!-- Botão de Notificações -->
+                    <a href="notificacoes.html" class="btn-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </a>
+
+                    <!-- Botão de Perfil -->
+                    <a href="perfil.html" class="btn-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </a>
+
+                </div>
+                <!-- 🔥 FIM DA ALTERAÇÃO -->
+            </header>
+            
+            <!-- Conteúdo do Dashboard -->
+            <div class="dashboard-content">
+
+                <!-- Saudação -->
+                <section class="welcome-section">
+                    <h2>Bem-vindo de volta, Alba!</h2>
+                    <p>Monitoramento ativo de 4 tipos de resíduos - Sistema online</p>
+                </section>
+                
+                <!-- Métricas -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>RESÍDUOS TOTAIS</h3>
+                        <div class="metric-value">3.250 kg</div>
+                        <div class="metric-change">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+1,7% vs mês anterior</span>
+                        </div>
+                        <div class="metric-icon">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <h3>ENERGIA ECONOMIZADA</h3>
+                        <div class="metric-value">15,2 MWh</div>
+                        <div class="metric-change">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+0,8% vs mês anterior</span>
+                        </div>
+                        <div class="metric-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <h3>ÁGUA ECONOMIZADA</h3>
+                        <div class="metric-value">2.500 m³</div>
+                        <div class="metric-change">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+0,5% vs mês anterior</span>
+                        </div>
+                        <div class="metric-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <h3>EFICIÊNCIA ESG</h3>
+                        <div class="metric-value">85%</div>
+                        <div class="metric-change">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+1% vs mês anterior</span>
+                        </div>
+                        <div class="metric-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Atividade Recente e ESG -->
+                <div class="activity-section">
+                    <div class="activity-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-history"></i>
+                            Atividade Recente
+                        </h3>
+                        
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-recycle"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <h4>Resíduos de Papel Coletados</h4>
+                                    <p>Setor Administrativo - 150 kg</p>
+                                    <span class="activity-time">Há 2 horas</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <h4>Economia de Energia Elétrica</h4>
+                                    <p>Área de Produção - 400 kWh</p>
+                                    <span class="activity-time">Hoje 10:30</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <h4>Análise Transporte Afetado</h4>
+                                    <p>Rotas otimizadas - 3h de economia</p>
+                                    <span class="activity-time">Hoje 09:15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="esg-card">
+                        <h3 class="section-title">
+                            <i class="fas fa-chart-pie"></i>
+                            Eficiência ESG
+                        </h3>
+                        <div class="esg-value">85%</div>
+                        <div class="esg-change">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+1% vs mês anterior</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sobre a EcoTrace -->
+                <section class="about-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        Sobre a EcoTrace
+                    </h3>
+                    
+                    <div class="about-grid">
+                        <div class="about-card">
+                            <h4><i class="fas fa-users"></i> Quem somos</h4>
+                            <p>A EcoTrace é uma empresa de consultoria ambiental e especialista em tecnologia que promove uma gestão responsável na indústria.</p>
+                            <button class="btn-small">
+                                <a href="quem_somos.html" class="nav-item">
+                                    <i class="fas fa-eye"></i>
+                                    <span>Ver Mais</span>
+                                </a>
+                            </button>
+                        </div>
+                        
+                        <div class="about-card">
+                            <h4><i class="fas fa-box-open"></i> O que oferecemos</h4>
+                            <ul class="features-list">
+                                <li><i class="fas fa-check"></i> Soluções integradas</li>
+                                <li><i class="fas fa-check"></i> Monitoramento completo</li>
+                                <li><i class="fas fa-check"></i> Relatórios ESG detalhados</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="about-card">
+                            <h4><i class="fas fa-bullseye"></i> Compromisso</h4>
+                            <p>Compromisso com os Objetivos do Desenvolvimento Sustentável (ODS) da ONU e práticas ESG.</p>
+                            <div class="contact-info">
+                                <p><i class="fas fa-phone"></i> (11) 3456-7890</p>
+                                <p><i class="fas fa-envelope"></i> contato@ecotrace.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    
+    <script src="./dashboard.js"></script>
+</body>
+</html>

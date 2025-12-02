@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreamento em Tempo Real - EcoTrace</title>
+    <link rel="stylesheet" href="./rastreamento_tempo_real.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="rastreamento-real-container">
+        <!-- Header -->
+        <header class="rt-header">
+            <div class="rt-header-left">
+                <a href="./dashboard.html" class="rt-back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Voltar ao Dashboard
+                </a>
+                <div class="rt-header-info">
+                    <h1><i class="fas fa-satellite-dish"></i> Rastreamento em Tempo Real</h1>
+                    <p>Monitoramento GPS ativo • Atualização automática</p>
+                </div>
+            </div>
+            <div class="rt-header-right">
+                <div class="rt-status">
+                    <span class="status-dot online"></span>
+                    <span>Sistema Online</span>
+                    <span class="rt-time" id="currentTime">--:--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="rt-main-content">
+            <!-- Painel de Resíduos Ativos -->
+            <div class="rt-residuos-panel">
+                <div class="rt-panel-header">
+                    <h2><i class="fas fa-recycle"></i> Resíduos em Trânsito</h2>
+                    <span class="rt-counter">3 Ativos</span>
+                </div>
+                
+                <div class="rt-residuos-grid">
+                    <!-- Resíduo 1 -->
+                    <div class="rt-residuo-card active" data-id="1">
+                        <div class="rt-residuo-header">
+                            <div class="rt-residuo-icon">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div class="rt-residuo-info">
+                                <h3>Efluentes Industriais</h3>
+                                <p>ID: #EFF20240501</p>
+                            </div>
+                            <div class="rt-residuo-status in-transit">
+                                <i class="fas fa-truck-moving"></i>
+                                Em Trânsito
+                            </div>
+                        </div>
+                        <div class="rt-residuo-details">
+                            <div class="rt-detail">
+                                <span class="rt-label">Destino:</span>
+                                <span class="rt-value">Estação de Tratamento B</span>
+                            </div>
+                            <div class="rt-detail">
+                                <span class="rt-label">Peso:</span>
+                                <span class="rt-value">2.5 toneladas</span>
+                            </div>
+                            <div class="rt-detail">
+                                <span class="rt-label">Motorista:</span>
+                                <span class="rt-value">Carlos Silva</span>
+                            </div>
+                        </div>
+                        <div class="rt-residuo-progress">
+                            <div class="rt-progress-bar">
+                                <div class="rt-progress-fill" style="width: 65%"></div>
+                            </div>
+                            <div class="rt-progress-text">
+                                <span>65% concluído</span>
+                                <span>ETA: 45 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resíduo 2 -->
+                    <div class="rt-residuo-card" data-id="2">
+                        <div class="rt-residuo-header">
+                            <div class="rt-residuo-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="rt-residuo-info">
+                                <h3>Papel Reciclável</h3>
+                                <p>ID: #PAP20240501</p>
+                            </div>
+                            <div class="rt-residuo-status waiting">
+                                <i class="fas fa-clock"></i>
+                                Aguardando Coleta
+                            </div>
+                        </div>
+                        <div class="rt-residuo-details">
+                            <div class="rt-detail">
+                                <span class="rt-label">Local:</span>
+                                <span class="rt-value">Setor Administrativo</span>
+                            </div>
+                            <div class="rt-detail">
+                                <span class="rt-label">Peso:</span>
+                                <span class="rt-value">850 kg</span>
+                            </div>
+                            <div class="rt-detail">
+                                <span class="rt-label">Coleta:</span>
+                                <span class="rt-value">14:30 - 15:00</span>
+                            </div>
+                        </div>
+                        <button class="rt-alert-btn">
+                            <i class="fas fa-bell"></i>
+                            Notificar Coleta
+                        </button>
+                    </div>
+
+                    <!-- Resíduo 3 -->
+                    <div class="rt-residuo-card delayed" data-id="3">
+                        <div class="rt-residuo-header">
+                            <div class="rt-residuo-icon">
+                                <i class="fas fa-biohazard"></i>
+                            </div>
+                            <div class="rt-residuo-info">
+                                <h3>Resíduos Hospitalares</h3>
+                                <p>ID: #BIO20240501</p>
+                            </div>
+                            <div class="rt-residuo-status delayed">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Atrasado
+                            </div>
+                        </div>
+                        <div class="rt-residuo-details">
+                            <div class="rt-detail">
+                                <span class="rt-label">Destino:</span>
+                                <span class="rt-value">Incineração Central</span>
+                            </div>
+                            <div class="rt-detail">
+                                <span class="rt-label">Peso:</span>
+                                <span class="rt-value">1.2 toneladas</span>
+                            </div>
+                            <div class="rt-detail">
+                                <span class="rt-label">Atraso:</span>
+                                <span class="rt-value">1h 20min</span>
+                            </div>
+                        </div>
+                        <button class="rt-action-btn urgent">
+                            <i class="fas fa-phone-alt"></i>
+                            Contatar Motorista
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa de Rastreamento -->
+            <div class="rt-mapa-panel">
+                <div class="rt-panel-header">
+                    <h2><i class="fas fa-map-marked-alt"></i> Mapa de Rastreamento</h2>
+                    <div class="rt-map-controls">
+                        <button class="rt-map-btn" id="zoomIn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <button class="rt-map-btn" id="zoomOut">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button class="rt-map-btn" id="centerMap">
+                            <i class="fas fa-crosshairs"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="rt-map-container" id="mapaRastreamento">
+                    <!-- Mapa será carregado aqui pelo JavaScript -->
+                </div>
+                
+                <div class="rt-veiculos-info">
+                    <h3><i class="fas fa-truck"></i> Veículos em Operação</h3>
+                    <div class="rt-veiculos-list">
+                        <div class="rt-veiculo-item active">
+                            <div class="rt-veiculo-marker" style="background: #3B82F6;"></div>
+                            <div class="rt-veiculo-info">
+                                <h4>VUC-01 (Carlos Silva)</h4>
+                                <p>Efluentes → Estação B • 45 km/h</p>
+                            </div>
+                            <div class="rt-veiculo-status">
+                                <i class="fas fa-satellite"></i>
+                                <span>Sinal: Forte</span>
+                            </div>
+                        </div>
+                        <div class="rt-veiculo-item">
+                            <div class="rt-veiculo-marker" style="background: #10B981;"></div>
+                            <div class="rt-veiculo-info">
+                                <h4>Carreta-03 (Ana Costa)</h4>
+                                <p>Hospitalar → Incinerador • 38 km/h</p>
+                            </div>
+                            <div class="rt-veiculo-status">
+                                <i class="fas fa-satellite"></i>
+                                <span>Sinal: Médio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Painel de Detalhes e Logs -->
+            <div class="rt-logs-panel">
+                <div class="rt-panel-header">
+                    <h2><i class="fas fa-history"></i> Histórico de Atividades</h2>
+                    <button class="rt-export-btn" id="exportLogs">
+                        <i class="fas fa-download"></i>
+                        Exportar Logs
+                    </button>
+                </div>
+                
+                <div class="rt-logs-container">
+                    <div class="rt-log-item">
+                        <div class="rt-log-time">14:30:45</div>
+                        <div class="rt-log-content">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Coleta Concluída</h4>
+                                <p>Resíduos de papel coletados no Setor Administrativo</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rt-log-item">
+                        <div class="rt-log-time">14:15:20</div>
+                        <div class="rt-log-content">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Localização Atualizada</h4>
+                                <p>VUC-01 chegou ao km 45 da BR-116</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rt-log-item warning">
+                        <div class="rt-log-time">13:45:10</div>
+                        <div class="rt-log-content">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <h4>Atraso Detectado</h4>
+                                <p>Carreta-03 com 40min de atraso no trajeto</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rt-log-item">
+                        <div class="rt-log-time">13:20:05</div>
+                        <div class="rt-log-content">
+                            <i class="fas fa-truck-loading"></i>
+                            <div>
+                                <h4>Carregamento Iniciado</h4>
+                                <p>Efluentes industriais sendo carregados</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rt-log-item">
+                        <div class="rt-log-time">12:55:30</div>
+                        <div class="rt-log-content">
+                            <i class="fas fa-clipboard-check"></i>
+                            <div>
+                                <h4>Checklist Aprovado</h4>
+                                <p>Documentação de transporte verificada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rt-alertas-section">
+                    <h3><i class="fas fa-bell"></i> Alertas Ativos</h3>
+                    <div class="rt-alertas-list">
+                        <div class="rt-alerta-item">
+                            <div class="rt-alerta-icon">
+                                <i class="fas fa-temperature-high"></i>
+                            </div>
+                            <div class="rt-alerta-info">
+                                <h4>Temperatura Elevada</h4>
+                                <p>Container de efluentes: 32°C (limite: 30°C)</p>
+                            </div>
+                            <button class="rt-alerta-action">
+                                Verificar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="rt-footer">
+            <div class="rt-footer-content">
+                <div class="rt-footer-left">
+                    <div class="rt-system-stats">
+                        <div class="rt-stat">
+                            <i class="fas fa-sync-alt"></i>
+                            <div>
+                                <span class="rt-stat-value">30s</span>
+                                <span class="rt-stat-label">Atualização</span>
+                            </div>
+                        </div>
+                        <div class="rt-stat">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <span class="rt-stat-value">100%</span>
+                                <span class="rt-stat-label">Segurança</span>
+                            </div>
+                        </div>
+                        <div class="rt-stat">
+                            <i class="fas fa-database"></i>
+                            <div>
+                                <span class="rt-stat-value">24/7</span>
+                                <span class="rt-stat-label">Monitoramento</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rt-footer-right">
+                    <button class="rt-refresh-btn" id="refreshData">
+                        <i class="fas fa-sync-alt"></i>
+                        Atualizar Dados
+                    </button>
+                    <button class="rt-help-btn" id="showHelp">
+                        <i class="fas fa-question-circle"></i>
+                        Ajuda
+                    </button>
+                </div>
+            </div>
+            <div class="rt-footer-bottom">
+                <p>© 2024 EcoTrace - Sistema de Rastreamento em Tempo Real</p>
+                <div class="rt-footer-links">
+                    <a href="#"><i class="fas fa-file-pdf"></i> Relatório</a>
+                    <a href="#"><i class="fas fa-print"></i> Imprimir</a>
+                    <a href="#"><i class="fas fa-cog"></i> Configurações</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="./rastreamento_tempo_real.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  

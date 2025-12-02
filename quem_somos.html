@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem Somos - EcoTrace</title>
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS PREMIUM -->
+    <link rel="stylesheet" href="quem_somos.css">
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <h1 class="page-title">Quem Somos</h1>
+        <p class="page-subtitle">Tecnologia, sustentabilidade e impacto real na indústria moderna.</p>
+
+        <!-- Seção Quem Somos -->
+        <section class="about-section">
+            <h2>Sobre a EcoTrace</h2>
+            <p>
+                A EcoTrace é uma empresa especializada em soluções ambientais e tecnológicas para o setor industrial. 
+                Atuamos com foco em sustentabilidade, rastreabilidade de resíduos, inteligência operacional e 
+                eficiência ESG, oferecendo monitoramento completo e consultoria inteligente.
+            </p>
+
+            <p>
+                Acreditamos que tecnologia e responsabilidade ambiental caminham juntas. Por isso, nossos sistemas 
+                integram dados, análises e automação para garantir processos mais eficientes, transparentes e alinhados 
+                aos padrões internacionais de sustentabilidade.
+            </p>
+        </section>
+
+        <!-- Missão | Visão | Valores -->
+        <section class="info-grid">
+
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-bullseye"></i></div>
+                <h3>Missão</h3>
+                <p>
+                    Promover a sustentabilidade industrial por meio de tecnologia avançada, garantindo gestão ambiental 
+                    eficiente e redução de impactos ao meio ambiente.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3>Visão</h3>
+                <p>
+                    Ser referência global em monitoramento ambiental e soluções ESG, destacando-se pelo impacto 
+                    positivo e inovação constante.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-heart"></i></div>
+                <h3>Valores</h3>
+                <ul class="values-list">
+                    <li><i class="fas fa-check"></i> Sustentabilidade</li>
+                    <li><i class="fas fa-check"></i> Inovação contínua</li>
+                    <li><i class="fas fa-check"></i> Transparência</li>
+                    <li><i class="fas fa-check"></i> Responsabilidade social</li>
+                </ul>
+            </div>
+
+        </section>
+
+
+        <!-- Equipe -->
+       <!-- Equipe -->
+<section class="team-section">
+    <h2 class="team-title">Nosso Time</h2>
+
+    <div class="team-carousel">
+
+        <div class="team-slide active">
+            <h3>Matheus</h3>
+            <p>Desenvolvedor</p>
+        </div>
+
+        <div class="team-slide">
+            <h3>Millena</h3>
+            <p>Design</p>
+        </div>
+
+        <div class="team-slide">
+            <h3>Beatriz</h3>
+            <p>Multimídia</p>
+        </div>
+
+        <div class="team-slide">
+            <h3>Isac</h3>
+            <p>Gamificação</p>
+        </div>
+
+        <div class="team-slide">
+            <h3>Fernando</h3>
+            <p>Desenvolvedor</p>
+        </div>
+
+        <!-- Navegação -->
+        <div class="carousel-dots">
+            <span class="dot active" onclick="setSlide(0)"></span>
+            <span class="dot" onclick="setSlide(1)"></span>
+            <span class="dot" onclick="setSlide(2)"></span>
+            <span class="dot" onclick="setSlide(3)"></span>
+            <span class="dot" onclick="setSlide(4)"></span>
+        </div>
+    </div>
+
+</section>
+        <!-- Contato -->
+        <section class="about-card" style="margin-top: 50px;">
+            <h2>Fale Conosco</h2>
+            <p>Dúvidas, propostas ou ideias? Estamos sempre disponíveis.</p>
+            <p><i class="fas fa-phone"></i> (11) 3456-7890</p>
+            <p><i class="fas fa-envelope"></i> contato@ecotrace.com</p>
+        </section>
+
+    </div>
+
+</body>
+</html>
+<script>
+let currentSlide = 0;
+
+function setSlide(index) {
+    const slides = document.querySelectorAll('.team-slide');
+    const dots = document.querySelectorAll('.dot');
+
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+
+    currentSlide = index;
+
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+}
+
+// Troca automática a cada 4s (opcional)
+setInterval(() => {
+    let next = currentSlide + 1;
+    if (next > 4) next = 0;
+    setSlide(next);
+}, 4000);
+</script>

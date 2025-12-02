@@ -1,0 +1,135 @@
+body {
+    font-family: "Inter", sans-serif;
+
+    /* Fundo alterado para verde claro suave */
+    background: linear-gradient(135deg, #d1e6d5 0%, #b2d7b5 100%);
+
+    margin: 0;
+}
+
+.container {
+    padding: 25px 40px;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: #234;
+}
+
+.page-path {
+    color: #6c6c6c;
+    margin-bottom: 20px;
+}
+
+.top-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-action {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-export { background: #2a7be4; color: white; }
+.btn-back { background: #dcdcdc; }
+
+.btn-period {
+    padding: 9px 18px;
+    border: 1px solid #bfc7d8;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-period.active {
+    background: #2a7be4;
+    color: white;
+}
+
+.period-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.metric-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 17px rgba(0,0,0,0.07);
+    transition: 0.2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #2a7be4;
+}
+
+.metric-change {
+    color: #6c6c6c;
+    font-size: 1rem;
+}
+
+.chart-wrapper {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 17px rgba(0,0,0,0.06);
+}
+
+.table-box {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 6px 17px rgba(0,0,0,0.06);
+}
+
+.table-title {
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table td, table th {
+    padding: 12px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+thead {
+    background: #f0f3f7;
+    font-weight: 700;
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta viewport="width=device-width, initial-scale=1.0">
+
+    <title>Contratos - EcoTrace</title>
+
+    <link rel="stylesheet" href="contratos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="page-title">Gestão de Contratos</h1>
+    <p class="page-path">Menu / Contratos</p>
+
+    <div class="top-buttons">
+        <button class="btn-action btn-new" onclick="openModal()"><i class="fa fa-plus"></i> Novo Contrato</button>
+        <button class="btn-action btn-back" onclick="history.back()">← Voltar</button>
+    </div>
+
+    <!-- Resumo -->
+    <div class="metrics-grid">
+
+        <div class="metric-card">
+            <h3>Total de Contratos</h3>
+            <div class="metric-value" id="totalContracts">0</div>
+            <div class="metric-change"><i class="fa fa-file"></i> Ativos no sistema</div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Contratos Vencendo</h3>
+            <div class="metric-value" id="contractsExpiring">0</div>
+            <div class="metric-change"><i class="fa fa-clock"></i> Próximos 60 dias</div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Contratos Renovados</h3>
+            <div class="metric-value" id="contractsRenewed">0</div>
+            <div class="metric-change"><i class="fa fa-rotate-right"></i> Últimos 3 meses</div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Valor Total</h3>
+            <div class="metric-value" id="totalValue">R$ 0,00</div>
+            <div class="metric-change"><i class="fa fa-money-bill"></i> Soma geral</div>
+        </div>
+
+    </div>
+
+    <!-- Tabela -->
+    <div class="table-box">
+        
+        <h3 class="table-title"><i class="fa fa-file-contract"></i> Lista de Contratos</h3>
+
+        <table id="contractsTable">
+            <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Empresa</th>
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Vencimento</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+    <div id="modal-content">
+        <h2>Novo Contrato</h2>
+
+        <input id="num" placeholder="Número do contrato (ex: CT-210)">
+        <input id="empresa" placeholder="Nome da empresa">
+        <input id="tipo" placeholder="Tipo do contrato">
+        <input id="valor" type="number" placeholder="Valor (R$)">
+        <input id="venc" type="date">
+        
+        <select id="status">
+            <option value="ativo">Ativo</option>
+            <option value="vencido">Vencido</option>
+            <option value="renovado">Renovado</option>
+        </select>
+
+        <textarea id="conteudo" rows="6" placeholder="Conteúdo do contrato"></textarea>
+
+        <button id="btnSalvar" onclick="saveContract()">Salvar</button>
+        <button id="btnCancelar" onclick="closeModal()">Cancelar</button>
+    </div>
+</div>
+
+<script src="contratos.js"></script>
+
+</body>
+</html>
